@@ -34,10 +34,10 @@ class UserController extends Controller
         }
 
         $user = Auth::user();
-        //$token = $user->createToken('auth_token')->plainTextToken;
+        $token = $user->createToken('auth_token')->plainTextToken;
 
         return response()->json([
-            'token' => $user->token,
+            'token' => $token,
             'user' => [
                 'id' => $user->id,
                 'nom' => $user->nom,

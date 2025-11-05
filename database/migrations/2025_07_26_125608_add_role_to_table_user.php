@@ -3,30 +3,25 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\DB;
 
-return new class extends Migration
-{
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
-    public function up()
+return new class extends Migration {
+    public function up(): void
     {
-        Schema::table('user', function (Blueprint $table) {
-            //
+        Schema::table('users', function (Blueprint $table) {
+            $table->string('role')->default('patient')->change();
         });
+
+        // Ajout d'une contrainte CHECK pour PostgreSQL
+        DB::statement("ALTER TABLE users ADD CONSTRAINT users_role_check CHECK (role IN ('patient', 'medecin', 'pharmacie', 'infirmiere', 'ambulance'))");
     }
 
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
-    public function down()
+    public function down(): void
     {
-        Schema::table('user', function (Blueprint $table) {
-            //
+        DB::statement("ALTER TABLE users DROP CONSTRAINT IF EXISTS users_role_check");
+
+        Schema::table('users', function (Blueprint $table) {
+            $table->string('role')->default(null)->change();
         });
     }
 };

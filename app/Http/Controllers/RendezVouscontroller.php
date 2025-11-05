@@ -43,6 +43,7 @@ class RendezVouscontroller extends Controller
             'professionnel_id' => $request->professionnel_id,
             'date' => $request->date,
             'heure' => $request->heure,
+
         ]);
 
         return response()->json($rdv, 201);
