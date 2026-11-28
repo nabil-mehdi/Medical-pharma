@@ -7,7 +7,11 @@ use Illuminate\Support\Facades\DB;
 
 return new class extends Migration {
     public function up(): void
-    {
+    { // Supprime l'ancienne contrainte sur PostgreSQL avant de recréer la nouvelle
+        if (DB::getDriverName() === 'pgsql') {
+            DB::statement('ALTER TABLE users DROP CONSTRAINT IF EXISTS users_role_check');
+        }
+
         Schema::table('users', function (Blueprint $table) {
             $table->string('role')->default('patient')->change();
         });
