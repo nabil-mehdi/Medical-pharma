@@ -24,8 +24,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        if (config('app.url')) {
+        /*if (config('app.url')) {
             URL::forceRootUrl(config('app.url'));
-        }
+        }*/
     }
 }
